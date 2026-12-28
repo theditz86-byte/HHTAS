@@ -344,7 +344,7 @@ class MainActivity : AppCompatActivity() {
                     dailyMetrics = payload.dailyMetrics,
                     workouts = payload.workouts
                 )
-          val extra = payload.warning?.let { "\nCatatan: $it" } ?: ""
+                val extra = payload.warning?.let { "\nCatatan: $it" } ?: ""
                 tvHuaweiLog.text = "Sinkron Huawei selesai: $daysCount hari rekap + $workoutsCount sesi olahraga masuk ke Health Connect.$extra"
                 toast("Sinkron Huawei selesai! Buka ASN Sehati untuk cek.")
                 refreshStatusAndSummary()
@@ -469,12 +469,14 @@ class MainActivity : AppCompatActivity() {
                 try {
                     val summary = healthManager.readDailySummary(LocalDate.now())
                     tvTodaySummary.text = String.format(
-                     Locale("id", "ID"),
-                     "Rekap Hari Ini di Health Connect:\n• Langkah: %,d\n• Kalori Aktif: %.1f kkal\n• Jarak: %.2f km",
-                     summary.steps,
-                     summary.caloriesKcal,
-                     summary.distanceMeters / 1000.0
-                 )
+                        Locale("id", "ID"),
+                        "Rekap Hari Ini di Health Connect:\n• Langkah: %,d\n• Kalori Aktif: %.1f kkal\n• Jarak: %.2f km",
+                        summary.steps,
+                        summary.caloriesKcal,
+                        summary.distanceMeters / 1000.0
+                    )
+                } catch (e: Exception) {
+                    tvTodaySummary.text = "Gagal membaca rekap: ${e.message}"
                 }
             }
         }
