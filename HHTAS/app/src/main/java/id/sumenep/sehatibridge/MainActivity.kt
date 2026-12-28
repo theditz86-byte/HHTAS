@@ -344,8 +344,7 @@ class MainActivity : AppCompatActivity() {
                     dailyMetrics = payload.dailyMetrics,
                     workouts = payload.workouts
                 )
-                val extra = payload.warning?.let { "
-Catatan: $it" } ?: ""
+          val extra = payload.warning?.let { "\nCatatan: $it" } ?: ""
                 tvHuaweiLog.text = "Sinkron Huawei selesai: $daysCount hari rekap + $workoutsCount sesi olahraga masuk ke Health Connect.$extra"
                 toast("Sinkron Huawei selesai! Buka ASN Sehati untuk cek.")
                 refreshStatusAndSummary()
@@ -472,9 +471,7 @@ Catatan: $it" } ?: ""
                     tvTodaySummary.text = String.format(
                         Locale("id", "ID"),
                         "Rekap Hari Ini di Health Connect:
-• Langkah: %,d
-• Kalori Aktif: %.1f kkal
-• Jarak: %.2f km",
+"Rekap Hari Ini di Health Connect:\n• Langkah: %,d\n• Kalori Aktif: %.1f kkal\n• Jarak: %.2f km",
                         summary.steps,
                         summary.caloriesKcal,
                         summary.distanceMeters / 1000.0
