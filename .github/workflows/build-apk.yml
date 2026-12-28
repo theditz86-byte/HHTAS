@@ -1,4 +1,4 @@
-name: Build SehatiBridge APK
+name: Build SehatiBridge v4 Pro APK
 
 on:
   push:
@@ -8,34 +8,22 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout kode
-        uses: actions/checkout@v4
-
-      - name: Setup JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-
-      - name: Terima lisensi Android SDK
+      - name: Ekstrak & Build v4 Pro APK
         run: |
-          if [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
-            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
-          fi
-
-      - name: Build Debug APK
-        working-directory: HHTAS
-        run: gradle assembleDebug --no-daemon
-
-      - name: Upload File APK
-        uses: actions/upload-artifact@v4
+          unzip -o "SehatiBridge v4 Pro Android.zip" -d v4pro
+          cd v4pro
+          gradle assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SehatiBridge-v4.0-Pro.apk
+      - uses: actions/upload-artifact@v4
         with:
-          name: SehatiBridge-DualAPI-APK
-          path: HHTAS/app/build/outputs/apk/debug/app-debug.apk
+          name: SehatiBridge-v4-Pro-APK
+          path: v4pro/app/build/outputs/apk/debug/SehatiBridge-v4.0-Pro.apk
