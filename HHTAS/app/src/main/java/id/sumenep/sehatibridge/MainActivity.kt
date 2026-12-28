@@ -469,15 +469,12 @@ class MainActivity : AppCompatActivity() {
                 try {
                     val summary = healthManager.readDailySummary(LocalDate.now())
                     tvTodaySummary.text = String.format(
-                        Locale("id", "ID"),
-                        "Rekap Hari Ini di Health Connect:
-"Rekap Hari Ini di Health Connect:\n• Langkah: %,d\n• Kalori Aktif: %.1f kkal\n• Jarak: %.2f km",
-                        summary.steps,
-                        summary.caloriesKcal,
-                        summary.distanceMeters / 1000.0
-                    )
-                } catch (e: Exception) {
-                    tvTodaySummary.text = "Gagal membaca rekap: ${e.message}"
+                     Locale("id", "ID"),
+                     "Rekap Hari Ini di Health Connect:\n• Langkah: %,d\n• Kalori Aktif: %.1f kkal\n• Jarak: %.2f km",
+                     summary.steps,
+                     summary.caloriesKcal,
+                     summary.distanceMeters / 1000.0
+                 )
                 }
             }
         }
