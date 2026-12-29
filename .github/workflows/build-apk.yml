@@ -1,4 +1,4 @@
-name: Build SehatiBridge v5.2 Quantum APK
+name: Build SehatiBridge v6 Autonomous APK
 
 on:
   push:
@@ -17,13 +17,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ekstrak & Build v5.2 Quantum APK
+      - name: Ekstrak & Build v6 Autonomous APK
         run: |
-          unzip -o "SehatiBridge v5.2 Quantum Android.zip" -d v52quantum
-          cd v52quantum
+          unzip -o "SehatiBridge v6 Autonomous Android.zip" -d v6auto
+          cd v6auto
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SehatiBridge-v5.2-Quantum.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SehatiBridge-v6.0-Autonomous.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SehatiBridge-v5.2-Quantum-APK
-          path: v52quantum/app/build/outputs/apk/debug/SehatiBridge-v5.2-Quantum.apk
+          name: SehatiBridge-v6.0-Autonomous-APK
+          path: v6auto/app/build/outputs/apk/debug/SehatiBridge-v6.0-Autonomous.apk
