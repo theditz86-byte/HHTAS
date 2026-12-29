@@ -1,4 +1,4 @@
-name: Build SehatiBridge v7 Zenith APK
+name: Build Djosjeez v10.0 Quantum APK
 
 on:
   push:
@@ -17,13 +17,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ekstrak & Build v7 Zenith APK
+      - name: Ekstrak & Build Djosjeez v10.0 Quantum APK
         run: |
-          unzip -o "SehatiBridge v7 Zenith Android.zip" -d v7zenith
-          cd v7zenith
+          unzip -o "Djosjeez v10 Quantum Android.zip" -d djosjeez10
+          cd djosjeez10
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/SehatiBridge-v7.0-Zenith.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v10.0-Quantum.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: SehatiBridge-v7.0-Zenith-APK
-          path: v7zenith/app/build/outputs/apk/debug/SehatiBridge-v7.0-Zenith.apk
+          name: Djosjeez-v10.0-Quantum-APK
+          path: djosjeez10/app/build/outputs/apk/debug/Djosjeez-v10.0-Quantum.apk
