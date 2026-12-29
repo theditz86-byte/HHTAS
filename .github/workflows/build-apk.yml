@@ -1,4 +1,4 @@
-name: Build Djosjeez v10.0 Quantum APK
+name: Build Djosjeez v11.0 Apex APK
 
 on:
   push:
@@ -17,13 +17,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ekstrak & Build Djosjeez v10.0 Quantum APK
+      - name: Ekstrak & Build Djosjeez v11.0 Apex APK
         run: |
-          unzip -o "Djosjeez v10 Quantum Android.zip" -d djosjeez10
-          cd djosjeez10
+          unzip -o "Djosjeez v11 Apex Android.zip" -d djosjeez11
+          cd djosjeez11
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v10.0-Quantum.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v11.0-Apex.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Djosjeez-v10.0-Quantum-APK
-          path: djosjeez10/app/build/outputs/apk/debug/Djosjeez-v10.0-Quantum.apk
+          name: Djosjeez-v11.0-Apex-APK
+          path: djosjeez11/app/build/outputs/apk/debug/Djosjeez-v11.0-Apex.apk
