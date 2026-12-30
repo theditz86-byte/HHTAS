@@ -1,4 +1,4 @@
-name: Build Djosjeez v11.0 Apex APK
+name: Build Djosjeez v12.0 Nova APK
 
 on:
   push:
@@ -17,13 +17,13 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ekstrak & Build Djosjeez v11.0 Apex APK
+      - name: Ekstrak & Build Djosjeez v12.0 Nova APK
         run: |
-          unzip -o "Djosjeez v11 Apex Android.zip" -d djosjeez11
-          cd djosjeez11
+          unzip -o "Djosjeez v12 Nova Android.zip" -d djosjeez12
+          cd djosjeez12
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v11.0-Apex.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v12.0-Nova.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Djosjeez-v11.0-Apex-APK
-          path: djosjeez11/app/build/outputs/apk/debug/Djosjeez-v11.0-Apex.apk
+          name: Djosjeez-v12.0-Nova-APK
+          path: djosjeez12/app/build/outputs/apk/debug/Djosjeez-v12.0-Nova.apk
