@@ -1,4 +1,4 @@
-name: Build Djosjeez v12.0 Nova APK
+name: Build Djosjeez v13.0 Eclipse APK
 
 on:
   push:
@@ -17,13 +17,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Ekstrak & Build Djosjeez v12.0 Nova APK
+      - name: Cari, Ekstrak & Build Djosjeez v13.0 Eclipse APK
         run: |
-          unzip -o "Djosjeez v12 Nova Android.zip" -d djosjeez12
-          cd djosjeez12
+          ZIP_FILE=$(find . -maxdepth 3 \( -iname "*v13*eclipse*.zip" -o -iname "*v13*.zip" \) | head -n 1)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "File ZIP v13 tidak ditemukan!"
+            find . -maxdepth 2 -not -path '*/.*'
+            exit 1
+          fi
+          echo "Ketemu file: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d djosjeez13
+          cd djosjeez13
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v12.0-Nova.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v13.0-Eclipse.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Djosjeez-v12.0-Nova-APK
-          path: djosjeez12/app/build/outputs/apk/debug/Djosjeez-v12.0-Nova.apk
+          name: Djosjeez-v13.0-Eclipse-APK
+          path: djosjeez13/app/build/outputs/apk/debug/Djosjeez-v13.0-Eclipse.apk
