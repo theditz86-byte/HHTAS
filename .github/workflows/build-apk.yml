@@ -1,4 +1,4 @@
-name: Build Djosjeez v13.1 Eclipse APK
+name: Build Djosjeez v15.0 Stride Pro APK
 
 on:
   push:
@@ -17,20 +17,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Cari, Ekstrak & Build Djosjeez v13.1 Eclipse APK
+      - name: Cari, Ekstrak & Build Djosjeez v15.0 Stride Pro APK
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -iname "*v13.1*.zip" | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 3 -iname "*v15*.zip" | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "File ZIP v13.1 tidak ditemukan!"
+            echo "File ZIP v15 tidak ditemukan!"
             find . -maxdepth 2 -not -path '*/.*'
             exit 1
           fi
           echo "Ketemu file: $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d djosjeez131
-          cd djosjeez131
+          unzip -o "$ZIP_FILE" -d djosjeez15
+          cd djosjeez15
           gradle assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v13.1-Eclipse.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v15.0-StridePro.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Djosjeez-v13.1-Eclipse-APK
-          path: djosjeez131/app/build/outputs/apk/debug/Djosjeez-v13.1-Eclipse.apk
+          name: Djosjeez-v15.0-StridePro-APK
+          path: djosjeez15/app/build/outputs/apk/debug/Djosjeez-v15.0-StridePro.apk
