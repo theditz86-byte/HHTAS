@@ -1,4 +1,4 @@
-name: Build Djosjeez v20 Stride Apex Pro APK
+name: Auto Build Djosjeez APK (Terbaru)
 
 on:
   push:
@@ -17,20 +17,19 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Cari, Ekstrak & Build Djosjeez v20 Stride Apex Pro APK
+      - name: Auto-Deteksi & Build ZIP Djosjeez Terbaru
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -iname "*v20*.zip" | head -n 1)
+          ZIP_FILE=$(python3 -c 'import glob, re; z = glob.glob("*.zip"); print(max(z, key=lambda s: [int(x) for x in re.search(r"v(\d+(?:\.\d+)?)", s, re.I).group(1).split(".")] if re.search(r"v(\d+(?:\.\d+)?)", s, re.I) else [0]) if z else "")')
           if [ -z "$ZIP_FILE" ]; then
-            echo "File ZIP v20 tidak ditemukan!"
-            find . -maxdepth 2 -not -path '*/.*'
+            echo "Tidak ada file ZIP ditemukan!"
             exit 1
           fi
-          echo "Ketemu file: $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d djosjeez20
-          cd djosjeez20
+          echo "Otomatis build versi terbaru: $ZIP_FILE"
+          unzip -o "$ZIP_FILE" -d build_latest
+          cd build_latest
           gradle assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v20-StrideApexPro.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-Latest.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Djosjeez-v20-StrideApexPro-APK
-          path: djosjeez20/app/build/outputs/apk/debug/Djosjeez-v20-StrideApexPro.apk
+          name: Djosjeez-Latest-APK
+          path: build_latest/app/build/outputs/apk/debug/Djosjeez-Latest.apk
