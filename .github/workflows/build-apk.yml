@@ -1,4 +1,4 @@
-name: Build Djosjeez v16 Apex Studio APK
+name: Build Djosjeez v17 Nova Stadium APK
 
 on:
   push:
@@ -17,20 +17,20 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Cari, Ekstrak & Build Djosjeez v16 Apex Studio APK
+      - name: Cari, Ekstrak & Build Djosjeez v17 Nova Stadium APK
         run: |
-          ZIP_FILE=$(find . -maxdepth 3 -iname "*v16*.zip" | head -n 1)
+          ZIP_FILE=$(find . -maxdepth 3 -iname "*v17*.zip" | head -n 1)
           if [ -z "$ZIP_FILE" ]; then
-            echo "File ZIP v16 tidak ditemukan! Pastikan Djosjeez v16 Apex Studio.zip sudah diunggah."
+            echo "File ZIP v17 tidak ditemukan!"
             find . -maxdepth 2 -not -path '*/.*'
             exit 1
           fi
           echo "Ketemu file: $ZIP_FILE"
-          unzip -o "$ZIP_FILE" -d djosjeez16
-          cd djosjeez16
+          unzip -o "$ZIP_FILE" -d djosjeez17
+          cd djosjeez17
           gradle assembleDebug --no-daemon --stacktrace
-          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v16-Apex-Studio.apk
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Djosjeez-v17-Nova-Stadium.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Djosjeez-v16-Apex-Studio-APK
-          path: djosjeez16/app/build/outputs/apk/debug/Djosjeez-v16-Apex-Studio.apk
+          name: Djosjeez-v17-Nova-Stadium-APK
+          path: djosjeez17/app/build/outputs/apk/debug/Djosjeez-v17-Nova-Stadium.apk
